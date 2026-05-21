@@ -1,0 +1,94 @@
+<div class="dashboard-card">
+  <div class="card-header">
+    <h2>Vehicle Entry Logs</h2>
+    <button class="btn btn-refresh" (click)="loadLogs()">⟳ Refresh</button>
+  </div>
+
+  <!-- Filters -->
+  <div class="filters-row">
+    <div class="filter-group">
+      <label>Search by License Plate</label>
+      <input
+        type="text"
+        class="filter-input"
+        placeholder="e.g. MH12AB1234"
+        [(ngModel)]="searchPlate"
+        (ngModelChange)="onSearchChange()"
+      />
+    </div>
+
+    <div class="filter-group">
+      <label>Filter by Vehicle Type</label>
+      <select
+        class="filter-select"
+        [(ngModel)]="selectedVehicleType"
+        (ngModelChange)="onTypeFilterChange()"
+      >
+        <option value="">All Types</option>
+        <option *ngFor="let type of vehicleTypes" [value]="type">{{ type }}</option>
+      </select>
+    </div>
+
+    <div class="filter-group filter-clear">
+      <button class="btn btn-secondary" (click)="clearFilters()">Clear Filters</button>
+    </div>
+  </div>
+
+  <!-- Error -->
+  <div class="error-banner" *ngIf="errorMessage">
+    ⚠️ {{ errorMessage }}
+  </div>
+
+  <!-- Loading -->
+  <div class="loading-row" *ngIf="isLoading">
+    <span class="spinner"></span> Loading records...
+  </div>
+
+  <!-- Table -->
+  <div class="table-wrapper" *ngIf="!isLoading">
+    <table class="toll-table" *ngIf="filteredLogs.length > 0; else noData">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>License Plate</th>
+          <th>Vehicle Type</th>
+          <th>Timestamp</th>
+          <th>Toll Fee</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let log of filteredLogs; let i = index">
+          <td class="td-id">{{ i + 1 }}</td>
+          <td class="td-plate">{{ log.licensePlate }}</td>
+          <td>{{ log.vehicleType }}</td>
+          <td class="td-time">{{ formatDate(log.timestamp) }}</td>
+          <td class="td-fee">{{ formatFee(log.tollFee) }}</td>
+          <td>
+            <span class="badge" [ngClass]="getBadgeClass(log.status)">
+              {{ log.status }}
+            </span>
+          </td>
+          <td>
+            <button
+              class="btn btn-flag"
+              [class.btn-unflag]="log.status === 'Violation'"
+              (click)="flagVehicle(log)"
+            >
+              {{ log.status === 'Violation' ? 'Unflag' : 'Flag' }}
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <ng-template #noData>
+      <div class="no-data">No records found matching your filters.</div>
+    </ng-template>
+  </div>
+
+  <div class="record-count" *ngIf="!isLoading">
+    Showing {{ filteredLogs.length }} of {{ allLogs.length }} records
+  </div>
+</div>

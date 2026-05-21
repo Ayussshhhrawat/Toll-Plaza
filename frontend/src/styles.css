@@ -1,0 +1,48 @@
+/* ── CSS Variables ──────────────────────────────────────────────── */
+:root {
+  --primary:       #7c3aed;   /* vivid violet */
+  --primary-dark:  #5b21b6;
+  --primary-light: #ede9fe;
+  --accent:        #f59e0b;   /* amber */
+  --accent-dark:   #d97706;
+  --success:       #10b981;
+  --danger:        #ef4444;
+  --warning:       #f59e0b;
+  --bg:            #0f0c29;   /* deep space gradient base */
+  --bg-card:       #1e1b4b;
+  --bg-card2:      #1a1740;
+  --text:          #e2e8f0;
+  --text-muted:    #94a3b8;
+  --border:        rgba(124,58,237,0.25);
+  --shadow:        0 8px 32px rgba(124,58,237,0.18);
+}
+
+/* ── Reset ──────────────────────────────────────────────────────── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+  min-height: 100vh;
+  color: var(--text);
+}
+
+/* ── Scrollbar ──────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-card); }
+::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 4px; }
+
+/* ── Badge utilities (used globally) ───────────────────────────── */
+.badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 4px;          /* rectangular — just a slight rounding */
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.badge-paid      { background: rgba(16,185,129,0.18); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.35); }
+.badge-pending   { background: rgba(245,158,11,0.18); color: #fcd34d; border: 1px solid rgba(245,158,11,0.35); }
+.badge-violation { background: rgba(239,68,68,0.18);  color: #fca5a5; border: 1px solid rgba(239,68,68,0.35); }

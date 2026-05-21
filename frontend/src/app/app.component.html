@@ -1,0 +1,68 @@
+<div class="app-wrapper">
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-content">
+      <span class="header-icon">🛣️</span>
+      <div>
+        <h1>Toll Plaza Command Center</h1>
+        <p>Real-time vehicle monitoring &amp; toll management</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- Two-column body -->
+  <div class="app-body">
+
+    <!-- LEFT PANEL -->
+    <aside class="left-panel">
+
+      <!-- Add Vehicle button -->
+      <button class="btn-add-vehicle" (click)="showForm = true">
+        <span class="plus-icon">＋</span> Add New Vehicle
+      </button>
+
+      <!-- Quick-stat cards -->
+      <div class="stat-card">
+        <div class="stat-label">Total Records</div>
+        <div class="stat-value">{{ logs.length }}</div>
+        <div class="stat-sub">vehicles logged</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-label">Violations</div>
+        <div class="stat-value" style="color:#f87171">
+          {{ logs | violationCount }}
+        </div>
+        <div class="stat-sub">flagged entries</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-label">Revenue</div>
+        <div class="stat-value" style="color:#34d399">
+          ${{ logs | totalRevenue }}
+        </div>
+        <div class="stat-sub">total collected</div>
+      </div>
+
+    </aside>
+
+    <!-- RIGHT PANEL -->
+    <main class="right-panel">
+      <app-dashboard
+        #dashboard
+        (logsChanged)="onLogsChanged($event)"
+      ></app-dashboard>
+    </main>
+
+  </div>
+
+  <!-- Modal Overlay -->
+  <div class="modal-overlay" *ngIf="showForm" (click)="onOverlayClick()">
+    <div class="modal-box" (click)="$event.stopPropagation()">
+      <button class="modal-close" (click)="showForm = false">✕</button>
+      <app-new-entry-form (entryAdded)="onEntryAdded()"></app-new-entry-form>
+    </div>
+  </div>
+
+</div>

@@ -1,0 +1,83 @@
+<div class="form-card">
+  <div class="card-header">
+    <h2>Add New Vehicle Entry</h2>
+    <p>Manually simulate a vehicle passing through the toll</p>
+  </div>
+
+  <form [formGroup]="entryForm" (ngSubmit)="onSubmit()" class="entry-form">
+
+    <div class="form-row">
+
+      <!-- License Plate -->
+      <div class="form-group">
+        <label for="licensePlate">License Plate <span class="required">*</span></label>
+        <input
+          id="licensePlate"
+          type="text"
+          class="form-input"
+          [class.input-error]="plateCtrl?.invalid && plateCtrl?.touched"
+          formControlName="licensePlate"
+          placeholder="e.g. MH12AB1234"
+          autocomplete="off"
+        />
+        <span class="field-error" *ngIf="plateCtrl?.invalid && plateCtrl?.touched">
+          Min 4 characters required
+        </span>
+      </div>
+
+      <!-- Vehicle Type -->
+      <div class="form-group">
+        <label for="vehicleType">Vehicle Type <span class="required">*</span></label>
+        <select
+          id="vehicleType"
+          class="form-input"
+          [class.input-error]="typeCtrl?.invalid && typeCtrl?.touched"
+          formControlName="vehicleType"
+        >
+          <option value="" disabled>-- Select type --</option>
+          <option *ngFor="let type of vehicleTypes" [value]="type">{{ type }}</option>
+        </select>
+        <span class="field-error" *ngIf="typeCtrl?.invalid && typeCtrl?.touched">
+          Please select a vehicle type
+        </span>
+      </div>
+
+      <!-- Status -->
+      <div class="form-group">
+        <label for="status">Status <span class="required">*</span></label>
+        <select
+          id="status"
+          class="form-input"
+          formControlName="status"
+        >
+          <option *ngFor="let s of statusOptions" [value]="s">{{ s }}</option>
+        </select>
+      </div>
+
+    </div>
+
+    <!-- Fee Preview -->
+    <div class="fee-preview" *ngIf="typeCtrl?.value">
+      <span class="fee-label">Estimated Fee:</span>
+      <span class="fee-value">
+        {{ typeCtrl?.value === 'Car' ? '$5.00' :
+           typeCtrl?.value === 'Motorcycle' ? '$2.00' :
+           typeCtrl?.value === 'Truck' ? '$10.00' : 'FREE (Official/Gov)' }}
+      </span>
+    </div>
+
+    <!-- Submit -->
+    <button
+      type="submit"
+      class="btn-submit"
+      [disabled]="entryForm.invalid || isSubmitting"
+    >
+      {{ isSubmitting ? 'Processing...' : 'Record Entry' }}
+    </button>
+
+    <!-- Messages -->
+    <div class="msg-success" *ngIf="successMessage">✅ {{ successMessage }}</div>
+    <div class="msg-error"   *ngIf="errorMessage">⚠️ {{ errorMessage }}</div>
+
+  </form>
+</div>
